@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "image": { "type": "string", "description": "URL of the category image" },
+        "order": { "type": "number", "description": "Display order" }
+      },
+      "required": ["name", "image"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Items sold in the boutique",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "categoryId": { "type": "string" },
+        "stock": { "type": "number" },
+        "isBestSeller": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "categoryId", "images"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Carousel banners or promo banners",
+      "type": "object",
+      "properties": {
+        "image": { "type": "string", "description": "Optional for text-only promo bars" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "type": { "type": "string", "enum": ["home_carousel", "promo_banner", "category_banner", "promo_bar", "small_banner"] },
+        "targetUrl": { "type": "string" },
+        "order": { "type": "number" },
+        "backgroundColor": { "type": "string", "description": "Hex code for background" },
+        "textColor": { "type": "string", "description": "Hex code for text" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["type"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Order records for tracking",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "firstName": { "type": "string" },
+            "lastName": { "type": "string" },
+            "city": { "type": "string" },
+            "neighborhood": { "type": "string" },
+            "phone": { "type": "string" },
+            "deliveryDate": { "type": "string" },
+            "deliveryTime": { "type": "string" }
+          }
+        },
+        "total": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Store categories"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Store products"
+    },
+    "/banners/{bannerId}": {
+      "schema": "Banner",
+      "description": "Main banners and category banners"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Logged orders"
+    }
+  }
+}
