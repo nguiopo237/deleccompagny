@@ -260,7 +260,7 @@ function OverviewCard({ label, count, color, icon }: { label: string, count: num
 
 async function setupInitialData() {
   const categories = [
-    { name: 'Salons & Séjours', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800', order: 1 },
+    { name: ' Salons & Séjours', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800', order: 1 },
     { name: 'Électroménager', image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800', order: 2 },
     { name: 'Matériel Médical', image: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&q=80&w=800', order: 3 },
     { name: 'Cuisine & Art de table', image: 'https://images.unsplash.com/photo-1556911220-e15224bbaf39?auto=format&fit=crop&q=80&w=800', order: 4 },

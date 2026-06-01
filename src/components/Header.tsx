@@ -55,7 +55,15 @@ export default function Header() {
               <Menu size={28} />
             </button>
             <Link to="/" className="flex-shrink-0">
-              <img src="/logo.svg" alt="DLEC Company" className="h-50 md:h-20 object-contain" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling?.classList.remove('hidden'); }} />
+              <img
+                  src="/logo.svg"
+                  alt="DLEC Company"
+                  className="h-8 sm:h-10 md:h-12 lg:h-14 xl:h-16 w-auto object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                  }}
+              />
               <h1 className="hidden text-brand-dark font-extrabold text-2xl md:text-3xl tracking-tighter flex items-center">
                 DLEC<span className="text-brand-gold">.</span>
               </h1>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Phone, MapPin, Instagram, Youtube, Twitter, CreditCard, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
 import { FaTiktok } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -26,6 +27,10 @@ export default function Footer() {
             DLEC Company sarl est votre boutique de référence au Cameroun. Nous vous proposons une large gamme de produits allant du mobilier à l'électroménager.
           </p>
           <div className="flex gap-4">
+            <SocialLink
+                href="https://wa.me/237656123116"
+                icon={<FaWhatsapp size={18} />}
+            />
             <SocialLink href="https://www.facebook.com/profile.php?id=100063588380772&mibextid=wwXIfr&mibextid=wwXIfr" icon={<Facebook size={18} />} />
             <SocialLink href="https://www.tiktok.com/@dleccompany/video/7643204209206103314" icon={<FaTiktok size={18} />} />
 

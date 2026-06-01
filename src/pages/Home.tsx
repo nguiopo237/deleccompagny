@@ -94,18 +94,65 @@ export default function Home() {
               Voir tout <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
-          
+
           {bestSellers.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-8">
-              {bestSellers.map(product => (
-                <ProductCard  product={product} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20 bg-white/50 rounded-3xl border-2 border-dashed border-gray-200">
-              <p className="text-gray-400 font-bold uppercase tracking-widest text-sm">Chargement de nos pépites...</p>
-            </div>
-          )}
+              <div className="relative">
+                {/* Flèche gauche */}
+                <button
+                    onClick={() => {
+                      const container = document.getElementById('scroll-container');
+                      container.scrollBy({ left: -400, behavior: 'smooth' });
+                    }}
+                    className="absolute -left-4 top-1/2 -translate-y-1/2 z-10
+        bg-white shadow-lg rounded-full w-10 h-10
+        flex items-center justify-center
+        hover:bg-gray-100 transition-all duration-300
+        border border-gray-200"
+                >
+                  ←
+                </button>
+
+                {/* Conteneur scrollable - barre de défilement masquée */}
+                <div
+                    id="scroll-container"
+                    className="overflow-x-auto scroll-smooth"
+                    style={{
+                      scrollbarWidth: 'none', /* Firefox */
+                      msOverflowStyle: 'none', /* IE et Edge */
+                    }}
+                >
+                  {/* Pour Chrome, Safari et Opera */}
+                  <style jsx>{`
+        #scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+
+                  <div className="flex gap-4 md:gap-8">
+                    {bestSellers.map(product => (
+                        <div key={product.id} className="min-w-[250px] md:min-w-[280px] flex-shrink-0">
+                          <ProductCard product={product} />
+                        </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Flèche droite */}
+                <button
+                    onClick={() => {
+                      const container = document.getElementById('scroll-container');
+                      container.scrollBy({ left: 400, behavior: 'smooth' });
+                    }}
+                    className="absolute -right-4 top-1/2 -translate-y-1/2 z-10
+        bg-white shadow-lg rounded-full w-10 h-10
+        flex items-center justify-center
+        hover:bg-gray-100 transition-all duration-300
+        border border-gray-200"
+                >
+                  →
+                </button>
+              </div>
+          ) : null}
         </section>
 
         {/* Promo Section - Professional Grid */}
@@ -175,11 +222,69 @@ function CategorySection({ category }: { category: any, key?: any }) {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-8">
-        {products.map(product => (
-          <ProductCard  product={product} />
-        ))}
-      </div>
+      {products.length > 0 ? (
+          <div className="relative">
+            {/* Flèche gauche */}
+            <button
+                onClick={() => {
+                  const container = document.getElementById('products-scroll-container');
+                  container.scrollBy({ left: -400, behavior: 'smooth' });
+                }}
+                className="absolute -left-4 top-1/2 -translate-y-1/2 z-10
+        bg-white shadow-lg rounded-full w-10 h-10
+        flex items-center justify-center
+        hover:bg-gray-100 transition-all duration-300
+        border border-gray-200
+        hidden md:flex" /* Cacher sur mobile si nécessaire */
+            >
+              ←
+            </button>
+
+            {/* Conteneur scrollable horizontal */}
+            <div
+                id="products-scroll-container"
+                className="overflow-x-auto scroll-smooth"
+                style={{
+                  scrollbarWidth: 'none', /* Firefox */
+                  msOverflowStyle: 'none', /* IE et Edge */
+                }}
+            >
+              <style jsx>{`
+        #products-scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+
+              {/* Contenu en flex horizontal au lieu de grid */}
+              <div className="flex gap-4 md:gap-8">
+                {products.map((product, index) => (
+                    <div
+                        key={product.id || index}
+                        className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1rem)] lg:w-[calc(16.666%-1rem)] flex-shrink-0"
+                    >
+                      <ProductCard product={product} />
+                    </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Flèche droite */}
+            <button
+                onClick={() => {
+                  const container = document.getElementById('products-scroll-container');
+                  container.scrollBy({ left: 400, behavior: 'smooth' });
+                }}
+                className="absolute -right-4 top-1/2 -translate-y-1/2 z-10
+        bg-white shadow-lg rounded-full w-10 h-10
+        flex items-center justify-center
+        hover:bg-gray-100 transition-all duration-300
+        border border-gray-200
+        hidden md:flex" /* Cacher sur mobile si nécessaire */
+            >
+              →
+            </button>
+          </div>
+      ) : null}
     </section>
   );
 }
